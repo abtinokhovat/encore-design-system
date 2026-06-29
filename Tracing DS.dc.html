@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="design_doc_mode" content="canvas">
+<style>
+  html{
+    --paper:#F1EFE6; --paper-card:#FBFAF5; --paper-sunk:#E7E3D6;
+    --ink:#16150E; --ink-2:#54524704; --ink-mut:#605E50; --ink-faint:#8B8979;
+    --line:rgba(22,21,14,.12); --line-soft:rgba(22,21,14,.07);
+    --coral:#E2553D; --coral-press:#C5462F; --coral-tint:#F7E4DD;
+    --violet:#5B57E0; --violet-tint:#E5E4FB;
+    --amber:#E0A23A; --green:#2FA35F;
+    --code-bg:#16161C; --code-card:#1D1D25; --code-sunk:#121218;
+    --code-ink:#E7E7EC; --code-mut:#9A9AA8; --code-line:rgba(255,255,255,.09);
+    --syn-key:#C792EA; --syn-str:#B6E07F; --syn-fn:#82AAFF; --syn-num:#F0936A; --syn-com:#6A6E7E; --syn-punc:#7FD6E8;
+    --viz-1:#E2553D; --viz-2:#E0A23A; --viz-3:#2FA35F; --viz-4:#5B57E0;
+  }
+  *{box-sizing:border-box;}
+  ::selection{background:var(--coral);color:#fff;}
+  @keyframes dsSpin{to{transform:rotate(360deg);}}
+  @keyframes dsPulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+  @keyframes dsArrow{0%{transform:translateX(-3px);opacity:.4;}50%{opacity:1;}100%{transform:translateX(3px);opacity:.4;}}
+  details>summary::-webkit-details-marker{display:none;}
+</style>
+</helmet>
+
+<div data-screen-label="Paper direction" style="position:absolute; left:0; top:0; width:960px;">
+  <div data-drags-parent="1" style="display:flex; align-items:center; gap:10px; margin-bottom:14px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#5b5a50; cursor:grab;">
+    <span style="width:9px;height:9px;border-radius:50%;background:#E2553D;"></span>
+    Direction A · Paper — light editorial
+  </div>
+
+  <div style="background:var(--paper); border-radius:4px; box-shadow:0 1px 3px rgba(0,0,0,.08); overflow:hidden; font-family:'Hanken Grotesk',sans-serif; color:var(--ink);">
+
+    <!-- Brand header -->
+    <div style="padding:56px 64px 44px; border-bottom:1px solid var(--line);">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:40px;">
+        <div style="display:flex; align-items:center; gap:13px;">
+          <div style="width:34px;height:34px;border-radius:7px;background:var(--ink);display:flex;align-items:center;justify-content:center;">
+            <div style="width:13px;height:13px;border-radius:50%;border:3px solid var(--paper);"></div>
+          </div>
+          <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; letter-spacing:-.01em;">Encore</span>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-faint); letter-spacing:.04em;">Tracing Design System · v1.0</span>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--coral); margin-bottom:18px;">Style Guide</div>
+      <h1 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:54px; line-height:1.02; letter-spacing:-.025em; margin:0 0 18px; max-width:14ch;">Distributed tracing, by design.</h1>
+      <p style="font-size:18px; line-height:1.5; color:var(--ink-mut); margin:0; max-width:54ch;">The visual language behind Encore's interactive tracing guide — warm paper for reading, dark surfaces for code and traces. Tokens, type, and components in one place.</p>
+    </div>
+
+    <!-- Palette -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:28px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">01</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Color</h2>
+      </div>
+
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px;">Surface &amp; ink</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px;">
+        <div style="border:1px solid var(--line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--paper);"></div>
+          <div style="padding:10px 12px;background:var(--paper-card);"><div style="font-weight:600;font-size:13px;">Paper</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">#F1EFE6</div></div>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--paper-card);"></div>
+          <div style="padding:10px 12px;background:var(--paper-card);"><div style="font-weight:600;font-size:13px;">Card</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">#FBFAF5</div></div>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--ink);"></div>
+          <div style="padding:10px 12px;background:var(--paper-card);"><div style="font-weight:600;font-size:13px;">Ink</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">#16150E</div></div>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--ink-mut);"></div>
+          <div style="padding:10px 12px;background:var(--paper-card);"><div style="font-weight:600;font-size:13px;">Ink muted</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">#605E50</div></div>
+        </div>
+      </div>
+
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px;">Accent &amp; signal</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+        <div style="border:1px solid var(--line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--coral);"></div>
+          <div style="padding:10px 12px;background:var(--paper-card);"><div style="font-weight:600;font-size:13px;">Coral · primary</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">#E2553D</div></div>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--violet);"></div>
+          <div style="padding:10px 12px;background:var(--paper-card);"><div style="font-weight:600;font-size:13px;">Violet · link</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">#5B57E0</div></div>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--amber);"></div>
+          <div style="padding:10px 12px;background:var(--paper-card);"><div style="font-weight:600;font-size:13px;">Amber · warn</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">#E0A23A</div></div>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--green);"></div>
+          <div style="padding:10px 12px;background:var(--paper-card);"><div style="font-weight:600;font-size:13px;">Green · ok</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">#2FA35F</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:10px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">02</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Typography</h2>
+      </div>
+      <p style="font-size:14px;color:var(--ink-mut);margin:0 0 30px;"><strong style="font-family:'Space Grotesk',sans-serif;">Space Grotesk</strong> for display · <strong>Hanken Grotesk</strong> for body · <strong style="font-family:'JetBrains Mono',monospace;">JetBrains Mono</strong> for code &amp; data.</p>
+      <div style="display:flex;flex-direction:column;gap:22px;">
+        <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--line-soft);padding-bottom:22px;">
+          <div style="width:120px;flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);padding-top:8px;">Display / 54</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:48px;line-height:1;letter-spacing:-.025em;">Trace the request</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--line-soft);padding-bottom:22px;">
+          <div style="width:120px;flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">H2 / 24</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;">Debugging scenarios</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--line-soft);padding-bottom:22px;">
+          <div style="width:120px;flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">Body / 18</div>
+          <div style="font-size:18px;line-height:1.5;max-width:50ch;">Each scenario takes minutes to track down from logs, and seconds from a trace.</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:24px;">
+          <div style="width:120px;flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">Mono / 13</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-mut);">POST /checkout · 1.2s · 940ms stripe</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spacing -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:10px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">03</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Spacing</h2>
+      </div>
+      <p style="font-size:14px;color:var(--ink-mut);margin:0 0 26px;">4px base unit. Use the ramp for padding, gaps, and rhythm.</p>
+      <div style="display:flex;align-items:flex-end;gap:16px;">
+        <div style="text-align:center;"><div style="width:4px;height:4px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">4</div></div>
+        <div style="text-align:center;"><div style="width:8px;height:8px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">8</div></div>
+        <div style="text-align:center;"><div style="width:12px;height:12px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">12</div></div>
+        <div style="text-align:center;"><div style="width:16px;height:16px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">16</div></div>
+        <div style="text-align:center;"><div style="width:24px;height:24px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">24</div></div>
+        <div style="text-align:center;"><div style="width:32px;height:32px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">32</div></div>
+        <div style="text-align:center;"><div style="width:48px;height:48px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">48</div></div>
+        <div style="text-align:center;"><div style="width:64px;height:64px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">64</div></div>
+      </div>
+    </section>
+
+    <!-- Buttons, links, tags -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:28px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">04</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Buttons, links &amp; tags</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:28px;">
+        <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:#fff;background:var(--coral);border:none;border-radius:8px;padding:12px 22px;cursor:pointer;transition:background .15s;" style-hover="background:var(--coral-press);">Deploy</button>
+        <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:8px;padding:12px 22px;cursor:pointer;transition:all .15s;" style-hover="background:var(--ink);color:#F1EFE6;">View trace</button>
+        <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--ink-mut);background:transparent;border:none;border-radius:8px;padding:12px 14px;cursor:pointer;transition:color .15s;" style-hover="color:var(--coral);">Documentation →</button>
+        <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;color:#fff;background:var(--coral);border:none;border-radius:6px;padding:8px 16px;cursor:pointer;">Small</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-bottom:26px;font-size:16px;">
+        <span>Read about <a href="#" style="color:var(--violet);text-decoration:none;border-bottom:1.5px solid var(--violet-tint);padding-bottom:1px;">what a trace contains</a> and why it matters.</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--coral);background:var(--coral-tint);border-radius:5px;padding:5px 10px;">Slow request</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--violet);background:var(--violet-tint);border-radius:5px;padding:5px 10px;">After deploy</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--ink-mut);background:var(--paper-sunk);border-radius:5px;padding:5px 10px;">Staging error</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--green);background:rgba(47,163,95,.12);border-radius:5px;padding:5px 10px;">200 OK</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--amber);background:rgba(224,162,58,.14);border-radius:5px;padding:5px 10px;">cache miss</span>
+      </div>
+    </section>
+
+    <!-- Code block -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">05</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Code</h2>
+      </div>
+      <div style="background:var(--code-bg);border-radius:12px;overflow:hidden;border:1px solid var(--code-line);">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--code-line);">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fff;background:#3178C6;border-radius:4px;padding:3px 7px;font-weight:700;">TS</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--code-mut);">orders.ts</span>
+          </div>
+          <button onClick="{{ copyCode }}" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);background:rgba(255,255,255,.06);border:1px solid var(--code-line);border-radius:6px;padding:5px 11px;cursor:pointer;transition:all .15s;" style-hover="color:var(--code-ink);background:rgba(255,255,255,.12);">Copy</button>
+        </div>
+        <pre style="margin:0;padding:20px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;color:var(--code-ink);"><span style="color:var(--syn-key);">import</span> { api } <span style="color:var(--syn-key);">from</span> <span style="color:var(--syn-str);">"encore.dev/api"</span>;
+<span style="color:var(--syn-key);">import</span> { SQLDatabase } <span style="color:var(--syn-key);">from</span> <span style="color:var(--syn-str);">"encore.dev/storage/sqldb"</span>;
+
+<span style="color:var(--syn-key);">const</span> db = <span style="color:var(--syn-key);">new</span> <span style="color:var(--syn-fn);">SQLDatabase</span>(<span style="color:var(--syn-str);">"orders"</span>, { migrations: <span style="color:var(--syn-str);">"./migrations"</span> });
+
+<span style="color:var(--syn-com);">// Every operation here is traced automatically.</span>
+<span style="color:var(--syn-key);">export const</span> createOrder = <span style="color:var(--syn-fn);">api</span>(
+  { expose: <span style="color:var(--syn-num);">true</span>, auth: <span style="color:var(--syn-num);">true</span>, method: <span style="color:var(--syn-str);">"POST"</span>, path: <span style="color:var(--syn-str);">"/orders"</span> },
+  <span style="color:var(--syn-key);">async</span> (req) => {
+    <span style="color:var(--syn-key);">const</span> order = <span style="color:var(--syn-key);">await</span> db.queryRow<span style="color:var(--syn-str);">\`</span>
+      <span style="color:var(--syn-str);">INSERT INTO orders (customer_id, total)</span>
+      <span style="color:var(--syn-str);">VALUES (\${req.customerId}, \${req.total}) RETURNING *\`</span>;
+    <span style="color:var(--syn-key);">return</span> order;
+  },
+);</pre>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:28px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">06</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Cards</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:18px;">
+        <!-- Article feature card -->
+        <div style="background:var(--paper-card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .2s, box-shadow .2s;" style-hover="transform:translateY(-3px);box-shadow:0 12px 28px rgba(22,21,14,.1);">
+          <div style="height:150px;background:var(--code-bg);position:relative;overflow:hidden;">
+            <div style="position:absolute;left:20px;top:24px;right:20px;display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;align-items:center;gap:8px;"><div style="width:64px;height:9px;border-radius:3px;background:var(--viz-1);"></div><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--code-mut);">1.2s</span></div>
+              <div style="display:flex;align-items:center;gap:8px;padding-left:14px;"><div style="width:8px;height:9px;border-radius:3px;background:var(--viz-4);"></div><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--code-mut);">auth 15ms</span></div>
+              <div style="display:flex;align-items:center;gap:8px;padding-left:14px;"><div style="width:7px;height:9px;border-radius:3px;background:var(--viz-3);"></div><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--code-mut);">db 12ms</span></div>
+              <div style="display:flex;align-items:center;gap:8px;padding-left:14px;"><div style="width:52px;height:9px;border-radius:3px;background:var(--viz-2);"></div><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--code-mut);">stripe 940ms</span></div>
+            </div>
+          </div>
+          <div style="padding:20px 22px 24px;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--coral);margin-bottom:10px;">GUIDE · 7 MIN READ</div>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:0 0 8px;">What is distributed tracing?</h3>
+            <p style="font-size:14px;line-height:1.5;color:var(--ink-mut);margin:0 0 16px;">An interactive guide to debugging real backend issues with traces.</p>
+            <div style="display:flex;align-items:center;gap:9px;">
+              <div style="width:26px;height:26px;border-radius:50%;background:var(--violet);"></div>
+              <span style="font-size:13px;font-weight:500;">Ivan Cernja</span>
+              <span style="font-size:13px;color:var(--ink-faint);">· May 4, 2026</span>
+            </div>
+          </div>
+        </div>
+        <!-- Related list card -->
+        <div style="background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:8px 8px;display:flex;flex-direction:column;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);padding:12px 14px 10px;">Related</div>
+          <a href="#" style="text-decoration:none;color:inherit;padding:12px 14px;border-radius:8px;transition:background .15s;display:block;" style-hover="background:var(--paper-sunk);">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);margin-bottom:5px;">06/10 · Infrastructure</div>
+            <div style="font-weight:600;font-size:15px;line-height:1.25;">Why infrastructure changes still take a week</div>
+          </a>
+          <a href="#" style="text-decoration:none;color:inherit;padding:12px 14px;border-radius:8px;transition:background .15s;display:block;" style-hover="background:var(--paper-sunk);">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);margin-bottom:5px;">06/03 · AI</div>
+            <div style="font-weight:600;font-size:15px;line-height:1.25;">AI agents love type errors</div>
+          </a>
+          <a href="#" style="text-decoration:none;color:inherit;padding:12px 14px;border-radius:8px;transition:background .15s;display:block;" style-hover="background:var(--paper-sunk);">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);margin-bottom:5px;">05/20 · AI</div>
+            <div style="font-weight:600;font-size:15px;line-height:1.25;">Are TS backend frameworks ready for AI agents?</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latency distribution -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">07</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Latency distribution</h2>
+      </div>
+      <p style="font-size:14px;color:var(--ink-mut);margin:0 0 26px;">Request histogram with percentile markers — the core diagnostic chart.</p>
+      <div style="background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-mut);">GET /api/orders · 24h</span>
+          <div style="display:flex;gap:16px;font-family:'JetBrains Mono',monospace;font-size:12px;">
+            <span style="color:var(--ink-mut);">p50 <strong style="color:var(--ink);">42ms</strong></span>
+            <span style="color:var(--ink-mut);">p95 <strong style="color:var(--amber);">210ms</strong></span>
+            <span style="color:var(--ink-mut);">p99 <strong style="color:var(--coral);">680ms</strong></span>
+          </div>
+        </div>
+        <div style="position:relative;height:120px;">
+          <div style="position:absolute;left:62%;top:0;bottom:18px;width:1.5px;background:var(--amber);"></div>
+          <div style="position:absolute;left:82%;top:0;bottom:18px;width:1.5px;background:var(--coral);"></div>
+          <div style="display:flex;align-items:flex-end;gap:3px;height:102px;">
+            <div style="flex:1;height:14%;background:var(--violet);opacity:.35;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:34%;background:var(--violet);opacity:.45;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:62%;background:var(--violet);opacity:.55;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:92%;background:var(--violet);opacity:.7;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:100%;background:var(--violet);opacity:.8;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:78%;background:var(--violet);opacity:.7;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:54%;background:var(--violet);opacity:.6;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:40%;background:var(--violet);opacity:.5;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:30%;background:var(--violet);opacity:.45;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:23%;background:var(--violet);opacity:.4;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:18%;background:var(--amber);opacity:.55;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:14%;background:var(--amber);opacity:.5;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:11%;background:var(--amber);opacity:.5;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:9%;background:var(--coral);opacity:.55;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:13%;background:var(--coral);opacity:.6;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:7%;background:var(--coral);opacity:.5;border-radius:2px 2px 0 0;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-faint);"><span>0ms</span><span>250ms</span><span>500ms</span><span>750ms+</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data table -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">08</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Table</h2>
+      </div>
+      <div style="background:var(--paper-card);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1fr 2.4fr 1fr 1fr;gap:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);padding:13px 20px;border-bottom:1px solid var(--line);">
+          <span>Method</span><span>Endpoint</span><span style="text-align:right;">Latency</span><span style="text-align:right;">Status</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2.4fr 1fr 1fr;align-items:center;padding:13px 20px;border-bottom:1px solid var(--line-soft);font-family:'JetBrains Mono',monospace;font-size:13px;transition:background .12s;" style-hover="background:var(--paper-sunk);">
+          <span style="color:var(--green);font-weight:700;">GET</span><span style="color:var(--ink);">/api/orders</span><span style="text-align:right;color:var(--ink-mut);">42ms</span><span style="text-align:right;color:var(--green);">200</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2.4fr 1fr 1fr;align-items:center;padding:13px 20px;border-bottom:1px solid var(--line-soft);font-family:'JetBrains Mono',monospace;font-size:13px;transition:background .12s;" style-hover="background:var(--paper-sunk);">
+          <span style="color:var(--coral);font-weight:700;">POST</span><span style="color:var(--ink);">/checkout</span><span style="text-align:right;color:var(--coral);">1.2s</span><span style="text-align:right;color:var(--green);">200</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2.4fr 1fr 1fr;align-items:center;padding:13px 20px;border-bottom:1px solid var(--line-soft);font-family:'JetBrains Mono',monospace;font-size:13px;transition:background .12s;" style-hover="background:var(--paper-sunk);">
+          <span style="color:var(--green);font-weight:700;">GET</span><span style="color:var(--ink);">/api/orders/8821</span><span style="text-align:right;color:var(--ink-mut);">38ms</span><span style="text-align:right;color:var(--coral);">500</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2.4fr 1fr 1fr;align-items:center;padding:13px 20px;font-family:'JetBrains Mono',monospace;font-size:13px;transition:background .12s;" style-hover="background:var(--paper-sunk);">
+          <span style="color:var(--amber);font-weight:700;">PUT</span><span style="color:var(--ink);">/api/users/me</span><span style="text-align:right;color:var(--ink-mut);">96ms</span><span style="text-align:right;color:var(--green);">204</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Callouts -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">09</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Callouts</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;gap:14px;background:var(--violet-tint);border-left:3px solid var(--violet);border-radius:0 8px 8px 0;padding:14px 18px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--violet);flex:none;">NOTE</span>
+          <p style="margin:0;font-size:14px;line-height:1.5;color:var(--ink);">Tracing is built in — every API call, DB query, and pub/sub message is captured automatically.</p>
+        </div>
+        <div style="display:flex;gap:14px;background:rgba(224,162,58,.12);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:14px 18px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--amber);flex:none;">WARN</span>
+          <p style="margin:0;font-size:14px;line-height:1.5;color:var(--ink);">High p99 latency detected. The slow path is dominated by an external Stripe call.</p>
+        </div>
+        <div style="display:flex;gap:14px;background:var(--coral-tint);border-left:3px solid var(--coral);border-radius:0 8px 8px 0;padding:14px 18px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--coral);flex:none;">ERROR</span>
+          <p style="margin:0;font-size:14px;line-height:1.5;color:var(--ink);">Unhandled exception in <code style="font-family:'JetBrains Mono',monospace;font-size:13px;">orders.GetOrder</code> — nil pointer at line 42.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form controls -->
+    <section style="padding:48px 64px;">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">10</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Forms &amp; controls</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px;max-width:520px;">
+        <div style="display:flex;align-items:center;gap:0;background:var(--paper-card);border:1px solid var(--line);border-radius:9px;padding:0 14px;transition:border-color .15s;" style-focus-within="border-color:var(--coral);">
+          <span style="color:var(--ink-faint);font-family:'JetBrains Mono',monospace;font-size:14px;">⌕</span>
+          <input type="text" placeholder="Filter traces by endpoint, status, latency…" style="flex:1;border:none;background:transparent;outline:none;padding:12px 12px;font-family:'Hanken Grotesk',sans-serif;font-size:15px;color:var(--ink);">
+        </div>
+        <div style="display:inline-flex;background:var(--paper-sunk);border-radius:9px;padding:4px;align-self:flex-start;">
+          <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;color:#fff;background:var(--ink);border:none;border-radius:6px;padding:8px 16px;cursor:pointer;">All</button>
+          <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;color:var(--ink-mut);background:transparent;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;">Errors</button>
+          <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;color:var(--ink-mut);background:transparent;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;">Slow</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:24px;">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;">
+            <span style="width:38px;height:22px;background:var(--coral);border-radius:11px;position:relative;flex:none;"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;"></span></span>
+            Live tail
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;color:var(--ink-mut);">
+            <span style="width:38px;height:22px;background:var(--paper-sunk);border:1px solid var(--line);border-radius:11px;position:relative;flex:none;"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;box-shadow:0 1px 2px rgba(0,0,0,.15);"></span></span>
+            Group by service
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terminal -->
+    <section style="padding:48px 64px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">11</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Terminal</h2>
+      </div>
+      <p style="font-size:14px;color:var(--ink-mut);margin:0 0 24px;">Deploy log — <code style="font-family:'JetBrains Mono',monospace;font-size:13px;">git push</code> and infrastructure provisions itself.</p>
+      <div style="background:var(--code-bg);border-radius:12px;overflow:hidden;border:1px solid var(--code-line);">
+        <div style="display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--code-line);">
+          <span style="width:11px;height:11px;border-radius:50%;background:#FF5F57;"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:#FEBC2E;"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:#28C840;"></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--code-mut);margin-left:8px;">git push encore</span>
+        </div>
+        <pre style="margin:0;padding:20px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:var(--code-ink);"><span style="color:var(--code-mut);">$ git push encore</span>
+<span style="color:var(--syn-str);">✔</span> Building application graph
+<span style="color:var(--syn-str);">✔</span> Provisioning Postgres (RDS) · Pub/Sub (SNS+SQS) · Object Storage (S3)
+<span style="color:var(--syn-str);">✔</span> Deploying 6 services to your AWS account (ECS Fargate)
+<span style="color:var(--syn-str);">✔</span> Wiring distributed tracing + metrics
+<span style="color:var(--syn-fn);">→</span> Live at <span style="color:var(--syn-fn);">https://staging-orders-r2qa.encr.app</span> <span style="color:var(--code-mut);">· 42s</span></pre>
+      </div>
+    </section>
+
+    <!-- Social proof -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">12</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Social proof</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-mut);margin-bottom:28px;">
+        <span style="color:var(--coral);font-weight:700;">★ 12k+</span> on GitHub
+        <span style="color:var(--line);">·</span>
+        <span style="color:var(--ink);font-weight:600;">0</span> npm dependencies
+        <span style="color:var(--line);">·</span>
+        <span style="color:var(--ink);font-weight:600;">200+</span> teams shipping
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;">
+        <div style="background:var(--paper-card);padding:20px 8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--ink-mut);">Groupon</div>
+        <div style="background:var(--paper-card);padding:20px 8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--ink-mut);">Bookshop</div>
+        <div style="background:var(--paper-card);padding:20px 8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--ink-mut);">Echo</div>
+        <div style="background:var(--paper-card);padding:20px 8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--ink-mut);">Pave Bank</div>
+        <div style="background:var(--paper-card);padding:20px 8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--ink-mut);">Carla</div>
+        <div style="background:var(--paper-card);padding:20px 8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--ink-mut);">Quiqup</div>
+      </div>
+    </section>
+
+    <!-- Feature grid -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">13</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Feature grid</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+        <div style="background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:24px 22px;">
+          <div style="width:34px;height:34px;border-radius:8px;background:var(--coral-tint);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-family:'JetBrains Mono',monospace;color:var(--coral);font-size:16px;">{ }</div>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin:0 0 8px;">No IaC detour</h3>
+          <p style="font-size:14px;line-height:1.5;color:var(--ink-mut);margin:0;">Provision databases, topics, and buckets straight from your code. No Terraform to write.</p>
+        </div>
+        <div style="background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:24px 22px;">
+          <div style="width:34px;height:34px;border-radius:8px;background:var(--violet-tint);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-family:'JetBrains Mono',monospace;color:var(--violet);font-size:16px;">✦</div>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin:0 0 8px;">AI with full context</h3>
+          <p style="font-size:14px;line-height:1.5;color:var(--ink-mut);margin:0;">The MCP server gives agents visibility into services and schemas, so generated code fits.</p>
+        </div>
+        <div style="background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:24px 22px;">
+          <div style="width:34px;height:34px;border-radius:8px;background:rgba(47,163,95,.14);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-family:'JetBrains Mono',monospace;color:var(--green);font-size:16px;">⎇</div>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin:0 0 8px;">Preview per PR</h3>
+          <p style="font-size:14px;line-height:1.5;color:var(--ink-mut);margin:0;">Every pull request gets a full environment with real infrastructure to validate against.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">14</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Testimonial</h2>
+      </div>
+      <blockquote style="margin:0;background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:32px 34px;">
+        <p style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:23px;line-height:1.4;letter-spacing:-.01em;margin:0 0 22px;text-wrap:pretty;">"With Encore, it's a headache I don't need to have. We've reduced time spent on DevOps by <span style="color:var(--coral);">95%</span>."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:var(--ink);"></div>
+          <div>
+            <div style="font-weight:600;font-size:15px;">Mason Stewart</div>
+            <div style="font-size:13px;color:var(--ink-faint);">CTO, Bookshop.org</div>
+          </div>
+        </div>
+      </blockquote>
+    </section>
+
+    <!-- Steps -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">15</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Steps</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div style="display:flex;gap:18px;padding:0 0 22px;position:relative;">
+          <div style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;z-index:1;">1</div>
+          <div style="padding-top:4px;"><div style="font-weight:600;font-size:16px;margin-bottom:3px;">Define in code</div><div style="font-size:14px;color:var(--ink-mut);line-height:1.5;">Declare your services and infrastructure in TypeScript or Go using the SDK.</div></div>
+        </div>
+        <div style="display:flex;gap:18px;padding:0 0 22px;">
+          <div style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;">2</div>
+          <div style="padding-top:4px;"><div style="font-weight:600;font-size:16px;margin-bottom:3px;">Encore parses it</div><div style="font-size:14px;color:var(--ink-mut);line-height:1.5;">A graph of your architecture and infrastructure requirements is generated.</div></div>
+        </div>
+        <div style="display:flex;gap:18px;padding:0 0 22px;">
+          <div style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;">3</div>
+          <div style="padding-top:4px;"><div style="font-weight:600;font-size:16px;margin-bottom:3px;">Push to git</div><div style="font-size:14px;color:var(--ink-mut);line-height:1.5;">Encore provisions and deploys everything to your own AWS or GCP account.</div></div>
+        </div>
+        <div style="display:flex;gap:18px;">
+          <div style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;">4</div>
+          <div style="padding-top:4px;"><div style="font-weight:600;font-size:16px;margin-bottom:3px;">Observe out of the box</div><div style="font-size:14px;color:var(--ink-mut);line-height:1.5;">Automatic tracing, architecture diagrams, and a service catalog — no setup.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ accordion -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">16</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">FAQ accordion</h2>
+      </div>
+      <div style="border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper-card);">
+        <details open style="border-bottom:1px solid var(--line-soft);">
+          <summary style="list-style:none;cursor:pointer;padding:18px 22px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;">Can I use Encore for existing projects?<span style="color:var(--coral);font-family:'JetBrains Mono',monospace;font-weight:400;">＋</span></summary>
+          <div style="padding:0 22px 20px;font-size:14px;line-height:1.6;color:var(--ink-mut);">Yes. You can incrementally adopt Encore by converting individual services to the SDK, one by one — no big-bang rewrite required.</div>
+        </details>
+        <details style="border-bottom:1px solid var(--line-soft);">
+          <summary style="list-style:none;cursor:pointer;padding:18px 22px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;">How does it compare to Terraform?<span style="color:var(--coral);font-family:'JetBrains Mono',monospace;font-weight:400;">＋</span></summary>
+          <div style="padding:0 22px 20px;font-size:14px;line-height:1.6;color:var(--ink-mut);">You declare infrastructure in application code instead of separate config files. There are no Terraform configs or Pulumi stacks to maintain.</div>
+        </details>
+        <details>
+          <summary style="list-style:none;cursor:pointer;padding:18px 22px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;">What about vendor lock-in?<span style="color:var(--coral);font-family:'JetBrains Mono',monospace;font-weight:400;">＋</span></summary>
+          <div style="padding:0 22px 20px;font-size:14px;line-height:1.6;color:var(--ink-mut);">You deploy to your own AWS or GCP account, so you own and control your infrastructure even if you stop using Encore Cloud.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Navigation & menus -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">17</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Navigation &amp; menus</h2>
+      </div>
+
+      <!-- Top nav bar -->
+      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 20px;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:28px;">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div style="width:24px;height:24px;border-radius:6px;background:var(--ink);display:flex;align-items:center;justify-content:center;"><div style="width:9px;height:9px;border-radius:50%;border:2px solid var(--paper);"></div></div>
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.01em;">Encore</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <span style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:var(--coral);background:var(--coral-tint);border-radius:7px;padding:7px 11px;cursor:pointer;">Products <span style="font-size:10px;">▾</span></span>
+            <span style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:var(--ink-mut);border-radius:7px;padding:7px 11px;cursor:pointer;transition:color .12s,background .12s;" style-hover="color:var(--ink);background:var(--paper-sunk);">Use Cases <span style="font-size:10px;">▾</span></span>
+            <span style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:var(--ink-mut);border-radius:7px;padding:7px 11px;cursor:pointer;transition:color .12s,background .12s;" style-hover="color:var(--ink);background:var(--paper-sunk);">Resources <span style="font-size:10px;">▾</span></span>
+            <span style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:var(--ink-mut);border-radius:7px;padding:7px 11px;cursor:pointer;transition:color .12s,background .12s;" style-hover="color:var(--ink);background:var(--paper-sunk);">Company <span style="font-size:10px;">▾</span></span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--ink-mut);background:transparent;border:none;border-radius:7px;padding:8px 12px;cursor:pointer;transition:color .12s;" style-hover="color:var(--ink);">Sign in</button>
+          <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:14px;color:#fff;background:var(--coral);border:none;border-radius:7px;padding:8px 16px;cursor:pointer;transition:background .15s;" style-hover="background:var(--coral-press);">Get started</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start;">
+        <!-- Open dropdown panel -->
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px;">Dropdown — open state</div>
+          <div style="background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 14px 34px rgba(22,21,14,.12);">
+            <a href="#" style="display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit;padding:11px 12px;border-radius:9px;transition:background .12s;" style-hover="background:var(--paper-sunk);">
+              <span style="width:32px;height:32px;flex:none;border-radius:8px;background:var(--coral-tint);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;color:var(--coral);font-size:14px;">☁</span>
+              <span><span style="display:block;font-weight:600;font-size:14px;">Encore Cloud</span><span style="display:block;font-size:12px;color:var(--ink-faint);">Provision &amp; deploy to your AWS or GCP</span></span>
+            </a>
+            <a href="#" style="display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit;padding:11px 12px;border-radius:9px;transition:background .12s;" style-hover="background:var(--paper-sunk);">
+              <span style="width:32px;height:32px;flex:none;border-radius:8px;background:rgba(49,120,198,.14);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;color:#3178C6;font-size:11px;font-weight:700;">TS</span>
+              <span><span style="display:block;font-weight:600;font-size:14px;">Encore.ts</span><span style="display:block;font-size:12px;color:var(--ink-faint);">TypeScript backend framework</span></span>
+            </a>
+            <a href="#" style="display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit;padding:11px 12px;border-radius:9px;transition:background .12s;" style-hover="background:var(--paper-sunk);">
+              <span style="width:32px;height:32px;flex:none;border-radius:8px;background:rgba(0,173,216,.14);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;color:#00ADD8;font-size:11px;font-weight:700;">GO</span>
+              <span><span style="display:block;font-weight:600;font-size:14px;">Encore.go</span><span style="display:block;font-size:12px;color:var(--ink-faint);">Go backend framework</span></span>
+            </a>
+            <div style="height:1px;background:var(--line-soft);margin:6px 12px;"></div>
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:inherit;padding:11px 12px;border-radius:9px;transition:background .12s;" style-hover="background:var(--paper-sunk);">
+              <span style="font-weight:600;font-size:14px;">Pricing</span>
+            </a>
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--coral);padding:11px 12px;border-radius:9px;transition:background .12s;" style-hover="background:var(--coral-tint);">
+              <span style="font-weight:600;font-size:14px;">Book a demo →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Context menu -->
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px;">Context menu</div>
+          <div style="background:var(--paper-card);border:1px solid var(--line);border-radius:11px;padding:6px;box-shadow:0 14px 34px rgba(22,21,14,.12);max-width:230px;">
+            <button style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--ink);background:transparent;border:none;border-radius:7px;padding:9px 11px;cursor:pointer;transition:background .12s;" style-hover="background:var(--paper-sunk);">Open trace <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">↵</span></button>
+            <button style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--ink);background:transparent;border:none;border-radius:7px;padding:9px 11px;cursor:pointer;transition:background .12s;" style-hover="background:var(--paper-sunk);">Copy trace ID <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">⌘C</span></button>
+            <button style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--ink);background:transparent;border:none;border-radius:7px;padding:9px 11px;cursor:pointer;transition:background .12s;" style-hover="background:var(--paper-sunk);">Open in dashboard</button>
+            <div style="height:1px;background:var(--line-soft);margin:5px 8px;"></div>
+            <button style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--ink);background:transparent;border:none;border-radius:7px;padding:9px 11px;cursor:pointer;transition:background .12s;" style-hover="background:var(--paper-sunk);">Mark resolved</button>
+            <button style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--coral);background:transparent;border:none;border-radius:7px;padding:9px 11px;cursor:pointer;transition:background .12s;" style-hover="background:var(--coral-tint);">Delete trace <span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;">⌫</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive simulation -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">18</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Interactive simulation</h2>
+      </div>
+      <p style="font-size:14px;color:var(--ink-mut);margin:0 0 24px;">The signature widget of an interactive essay — a request playground with live queue and server states.</p>
+      <figure style="margin:0;background:var(--paper-card);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line-soft);">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-mut);">FIFO queue · size 5</span>
+          <div style="display:inline-flex;background:var(--paper-sunk);border-radius:7px;padding:3px;">
+            <button style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--ink-mut);background:transparent;border:none;border-radius:5px;padding:4px 9px;cursor:pointer;">0.5×</button>
+            <button style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#fff;background:var(--ink);border:none;border-radius:5px;padding:4px 9px;cursor:pointer;">1×</button>
+            <button style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--ink-mut);background:transparent;border:none;border-radius:5px;padding:4px 9px;cursor:pointer;">2×</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;padding:30px 22px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <button onClick="{{ sendReq }}" style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:14px;color:#fff;background:var(--coral);border:none;border-radius:9px;padding:11px 18px;cursor:pointer;transition:transform .1s,background .15s;" style-hover="background:var(--coral-press);" style-active="transform:scale(.94);">Send request</button>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">Client</span>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;color:var(--ink-faint);font-size:18px;animation:dsArrow 1.4s ease-in-out infinite;">→</span>
+          <div style="flex:1;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);margin-bottom:8px;">Queue</div>
+            <div style="display:flex;gap:7px;">
+              <div style="flex:1;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--paper);display:flex;align-items:center;justify-content:center;"><span style="width:16px;height:16px;border-radius:50%;background:var(--violet);"></span></div>
+              <div style="flex:1;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--paper);display:flex;align-items:center;justify-content:center;"><span style="width:16px;height:16px;border-radius:50%;background:var(--violet);"></span></div>
+              <div style="flex:1;aspect-ratio:1;border:1px solid var(--coral);border-radius:8px;background:var(--coral-tint);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(226,85,61,.18);"><span style="width:16px;height:16px;border-radius:50%;background:var(--coral);"></span></div>
+              <div style="flex:1;aspect-ratio:1;border:1px dashed var(--ink-faint);border-radius:8px;background:var(--paper);display:flex;align-items:center;justify-content:center;"><span style="width:16px;height:16px;border-radius:50%;border:1.5px dashed var(--ink-faint);"></span></div>
+              <div style="flex:1;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--paper);"></div>
+            </div>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;color:var(--ink-faint);font-size:18px;animation:dsArrow 1.4s ease-in-out infinite;">→</span>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div style="width:50px;height:50px;border-radius:50%;background:conic-gradient(var(--coral) 0 38%, var(--paper-sunk) 0);animation:dsSpin 1.5s linear infinite;display:flex;align-items:center;justify-content:center;"><div style="width:36px;height:36px;border-radius:50%;background:var(--paper-card);display:flex;align-items:center;justify-content:center;"><span style="width:13px;height:13px;border-radius:50%;background:var(--violet);"></span></div></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);">Server</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:13px 18px;border-top:1px solid var(--line-soft);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mut);">
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border-radius:50%;background:var(--violet);"></span>Request</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border-radius:50%;background:var(--coral);"></span>New</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border-radius:50%;border:1.5px dashed var(--ink-faint);"></span>Timed out</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border-radius:50%;background:repeating-linear-gradient(45deg,var(--amber),var(--amber) 2px,#fff 2px,#fff 4px);"></span>Priority</span>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Goals checklist -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">19</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Goals checklist</h2>
+      </div>
+      <div style="background:var(--paper-card);border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:0 12px 12px 0;padding:20px 24px;max-width:560px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:16px;">Goals</div>
+        <div style="display:flex;flex-direction:column;gap:13px;">
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:20px;height:20px;flex:none;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</span><span style="font-size:15px;color:var(--ink-faint);text-decoration:line-through;">Click the button to send a request</span></div>
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:20px;height:20px;flex:none;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</span><span style="font-size:15px;color:var(--ink-faint);text-decoration:line-through;">Have 2 requests in the queue at once</span></div>
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--ink-faint);"></span><span style="font-size:15px;color:var(--ink);">Send a request while the queue is full</span></div>
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--ink-faint);"></span><span style="font-size:15px;color:var(--ink);">Observe a request wait long enough to time out</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Percentile comparison bars -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">20</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Comparison bars</h2>
+      </div>
+      <p style="font-size:14px;color:var(--ink-mut);margin:0 0 24px;">Wait-time percentiles across queue strategies, split by request priority.</p>
+      <div style="background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;">
+        <div style="display:flex;align-items:center;gap:18px;margin-bottom:20px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mut);">
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border-radius:2px;background:var(--violet);"></span>Requests</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border-radius:2px;background:var(--coral);"></span>Priority</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:end;height:160px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="display:flex;align-items:flex-end;gap:5px;height:118px;"><div style="width:20px;height:54%;background:var(--violet);border-radius:3px 3px 0 0;"></div><div style="width:20px;height:40%;background:var(--coral);border-radius:3px 3px 0 0;"></div></div><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mut);">FIFO</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="display:flex;align-items:flex-end;gap:5px;height:118px;"><div style="width:20px;height:34%;background:var(--violet);border-radius:3px 3px 0 0;"></div><div style="width:20px;height:26%;background:var(--coral);border-radius:3px 3px 0 0;"></div></div><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mut);">LIFO</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="display:flex;align-items:flex-end;gap:5px;height:118px;"><div style="width:20px;height:62%;background:var(--violet);border-radius:3px 3px 0 0;"></div><div style="width:20px;height:18%;background:var(--coral);border-radius:3px 3px 0 0;"></div></div><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mut);">Priority</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="display:flex;align-items:flex-end;gap:5px;height:118px;"><div style="width:20px;height:66%;background:var(--violet);border-radius:3px 3px 0 0;"></div><div style="width:20px;height:12%;background:var(--coral);border-radius:3px 3px 0 0;"></div></div><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mut);">P+RED</span></div>
+        </div>
+        <div style="display:flex;justify-content:center;margin-top:20px;">
+          <div style="display:inline-flex;background:var(--paper-sunk);border-radius:8px;padding:3px;">
+            <button style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--ink-mut);background:transparent;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;">p50</button>
+            <button style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:#fff;background:var(--ink);border:none;border-radius:6px;padding:6px 14px;cursor:pointer;">p90</button>
+            <button style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--ink-mut);background:transparent;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;">p99</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table of contents -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">21</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Table of contents</h2>
+      </div>
+      <div style="max-width:300px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px;">Contents</div>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <a href="#" style="text-decoration:none;font-size:14px;color:var(--ink-mut);padding:7px 12px;border-radius:7px;transition:color .12s,background .12s;" style-hover="color:var(--ink);background:var(--paper-sunk);">Why do we need queues?</a>
+          <a href="#" style="text-decoration:none;font-size:14px;font-weight:600;color:var(--coral);padding:7px 12px;border-radius:7px;border-left:2px solid var(--coral);background:var(--coral-tint);">FIFO</a>
+          <a href="#" style="text-decoration:none;font-size:14px;color:var(--ink-mut);padding:7px 12px;border-radius:7px;transition:color .12s,background .12s;" style-hover="color:var(--ink);background:var(--paper-sunk);">LIFO</a>
+          <a href="#" style="text-decoration:none;font-size:14px;color:var(--ink-mut);padding:7px 12px;border-radius:7px;transition:color .12s,background .12s;" style-hover="color:var(--ink);background:var(--paper-sunk);">Priority queues</a>
+          <a href="#" style="text-decoration:none;font-size:14px;color:var(--ink-mut);padding:7px 12px;border-radius:7px;transition:color .12s,background .12s;" style-hover="color:var(--ink);background:var(--paper-sunk);">Active queue management</a>
+          <a href="#" style="text-decoration:none;font-size:14px;color:var(--ink-mut);padding:7px 12px;border-radius:7px;transition:color .12s,background .12s;" style-hover="color:var(--ink);background:var(--paper-sunk);">Comparing queues</a>
+          <a href="#" style="text-decoration:none;font-size:14px;color:var(--ink-mut);padding:7px 12px;border-radius:7px;transition:color .12s,background .12s;" style-hover="color:var(--ink);background:var(--paper-sunk);">Conclusion</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Author bio + newsletter -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">22</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Author &amp; newsletter</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+        <div style="background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div style="width:46px;height:46px;border-radius:50%;background:var(--violet);flex:none;"></div>
+            <div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;">Sam Rose</div><div style="font-size:13px;color:var(--ink-faint);">Backend &amp; SRE</div></div>
+          </div>
+          <p style="font-size:14px;line-height:1.6;color:var(--ink-mut);font-style:italic;margin:0 0 14px;">Sam has been programming professionally for over 10 years, with a focus on the backend and SRE domains.</p>
+          <div style="display:flex;gap:10px;">
+            <a href="#" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--violet);text-decoration:none;border-bottom:1.5px solid var(--violet-tint);">Twitter</a>
+            <a href="#" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--violet);text-decoration:none;border-bottom:1.5px solid var(--violet-tint);">Patreon</a>
+          </div>
+        </div>
+        <div style="background:var(--ink);border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;color:var(--paper);margin-bottom:6px;">Like this article?</div>
+          <p style="font-size:13px;color:rgba(241,239,230,.6);margin:0 0 16px;">Get future ones straight to your mailbox.</p>
+          <div style="display:flex;gap:8px;">
+            <input type="email" placeholder="you@company.com" style="flex:1;border:1px solid rgba(241,239,230,.2);background:rgba(241,239,230,.06);border-radius:8px;padding:10px 13px;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--paper);outline:none;">
+            <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:14px;color:#fff;background:var(--coral);border:none;border-radius:8px;padding:10px 18px;cursor:pointer;white-space:nowrap;transition:background .15s;" style-hover="background:var(--coral-press);">Get updates</button>
+          </div>
+          <p style="font-size:11px;color:rgba(241,239,230,.4);margin:12px 0 0;">You can unsubscribe at any time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA band -->
+    <section style="padding:56px 64px;background:var(--ink);">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);margin-bottom:12px;">23 · Call to action</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;line-height:1.1;letter-spacing:-.02em;color:var(--paper);margin:0 0 10px;max-width:18ch;">A platform for your cloud on AWS &amp; GCP.</h2>
+      <p style="font-size:16px;color:rgba(241,239,230,.6);margin:0 0 26px;">Scale your engineering without the ops overhead.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:#fff;background:var(--coral);border:none;border-radius:8px;padding:13px 24px;cursor:pointer;transition:background .15s;" style-hover="background:var(--coral-press);">Get started</button>
+        <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--paper);background:transparent;border:1.5px solid rgba(241,239,230,.3);border-radius:8px;padding:13px 24px;cursor:pointer;transition:all .15s;" style-hover="border-color:var(--paper);">Book a demo</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div data-screen-label="Console direction" style="position:absolute; left:1060px; top:0; width:960px;">
+  <div data-drags-parent="1" style="display:flex; align-items:center; gap:10px; margin-bottom:14px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#5b5a50; cursor:grab;">
+    <span style="width:9px;height:9px;border-radius:50%;background:#16161C;"></span>
+    Direction B · Console — dark tool
+  </div>
+
+  <div style="background:var(--code-bg); border-radius:4px; box-shadow:0 1px 3px rgba(0,0,0,.18); overflow:hidden; font-family:'Hanken Grotesk',sans-serif; color:var(--code-ink);">
+
+    <!-- Brand header -->
+    <div style="padding:56px 64px 44px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:40px;">
+        <div style="display:flex; align-items:center; gap:13px;">
+          <div style="width:34px;height:34px;border-radius:7px;background:var(--coral);display:flex;align-items:center;justify-content:center;">
+            <div style="width:13px;height:13px;border-radius:50%;border:3px solid #16161C;"></div>
+          </div>
+          <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; letter-spacing:-.01em;">Encore</span>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--code-mut); letter-spacing:.04em;">Tracing Design System · v1.0</span>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--coral); margin-bottom:18px;">Trace Explorer</div>
+      <h1 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:54px; line-height:1.02; letter-spacing:-.025em; margin:0 0 18px; max-width:14ch;">Every span, every request.</h1>
+      <p style="font-size:18px; line-height:1.5; color:var(--code-mut); margin:0; max-width:54ch;">The same system in its dark register — built for trace waterfalls, span detail, and the local dev dashboard at localhost:9400.</p>
+    </div>
+
+    <!-- Palette -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:28px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">01</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Color</h2>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--code-mut);margin-bottom:14px;">Surface &amp; ink</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px;">
+        <div style="border:1px solid var(--code-line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--code-bg);border-bottom:1px solid var(--code-line);"></div>
+          <div style="padding:10px 12px;background:var(--code-card);"><div style="font-weight:600;font-size:13px;">Base</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">#16161C</div></div>
+        </div>
+        <div style="border:1px solid var(--code-line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--code-card);"></div>
+          <div style="padding:10px 12px;background:var(--code-card);"><div style="font-weight:600;font-size:13px;">Card</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">#1D1D25</div></div>
+        </div>
+        <div style="border:1px solid var(--code-line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--code-ink);"></div>
+          <div style="padding:10px 12px;background:var(--code-card);"><div style="font-weight:600;font-size:13px;">Ink</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">#E7E7EC</div></div>
+        </div>
+        <div style="border:1px solid var(--code-line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--code-mut);"></div>
+          <div style="padding:10px 12px;background:var(--code-card);"><div style="font-weight:600;font-size:13px;">Ink muted</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">#9A9AA8</div></div>
+        </div>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--code-mut);margin-bottom:14px;">Syntax &amp; data-viz</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+        <div style="border:1px solid var(--code-line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--syn-key);"></div>
+          <div style="padding:10px 12px;background:var(--code-card);"><div style="font-weight:600;font-size:13px;">Keyword</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">#C792EA</div></div>
+        </div>
+        <div style="border:1px solid var(--code-line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--syn-str);"></div>
+          <div style="padding:10px 12px;background:var(--code-card);"><div style="font-weight:600;font-size:13px;">String</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">#B6E07F</div></div>
+        </div>
+        <div style="border:1px solid var(--code-line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--syn-fn);"></div>
+          <div style="padding:10px 12px;background:var(--code-card);"><div style="font-weight:600;font-size:13px;">Function</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">#82AAFF</div></div>
+        </div>
+        <div style="border:1px solid var(--code-line);border-radius:8px;overflow:hidden;">
+          <div style="height:74px;background:var(--syn-num);"></div>
+          <div style="padding:10px 12px;background:var(--code-card);"><div style="font-weight:600;font-size:13px;">Number</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">#F0936A</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:10px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">02</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Typography</h2>
+      </div>
+      <p style="font-size:14px;color:var(--code-mut);margin:0 0 30px;"><strong style="font-family:'Space Grotesk',sans-serif;color:var(--code-ink);">Space Grotesk</strong> · <strong style="color:var(--code-ink);">Hanken Grotesk</strong> · <strong style="font-family:'JetBrains Mono',monospace;color:var(--code-ink);">JetBrains Mono</strong></p>
+      <div style="display:flex;flex-direction:column;gap:22px;">
+        <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--code-line);padding-bottom:22px;">
+          <div style="width:120px;flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);padding-top:8px;">Display / 54</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:48px;line-height:1;letter-spacing:-.025em;">Trace the request</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--code-line);padding-bottom:22px;">
+          <div style="width:120px;flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">H2 / 24</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;">Debugging scenarios</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--code-line);padding-bottom:22px;">
+          <div style="width:120px;flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">Body / 18</div>
+          <div style="font-size:18px;line-height:1.5;max-width:50ch;color:var(--code-ink);">Each scenario takes minutes from logs, and seconds from a trace.</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:24px;">
+          <div style="width:120px;flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">Mono / 13</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--syn-str);">POST /checkout · 1.2s · 940ms stripe</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spacing -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:10px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">03</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Spacing</h2>
+      </div>
+      <p style="font-size:14px;color:var(--code-mut);margin:0 0 26px;">4px base unit drives the trace waterfall's row rhythm and span insets.</p>
+      <div style="display:flex;align-items:flex-end;gap:16px;">
+        <div style="text-align:center;"><div style="width:4px;height:4px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">4</div></div>
+        <div style="text-align:center;"><div style="width:8px;height:8px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">8</div></div>
+        <div style="text-align:center;"><div style="width:12px;height:12px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">12</div></div>
+        <div style="text-align:center;"><div style="width:16px;height:16px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">16</div></div>
+        <div style="text-align:center;"><div style="width:24px;height:24px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">24</div></div>
+        <div style="text-align:center;"><div style="width:32px;height:32px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">32</div></div>
+        <div style="text-align:center;"><div style="width:48px;height:48px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">48</div></div>
+        <div style="text-align:center;"><div style="width:64px;height:64px;background:var(--coral);margin:0 auto 8px;"></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">64</div></div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:28px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">04</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Buttons, links &amp; tags</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:28px;">
+        <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:#fff;background:var(--coral);border:none;border-radius:8px;padding:12px 22px;cursor:pointer;transition:background .15s;" style-hover="background:var(--coral-press);">Deploy</button>
+        <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--code-ink);background:transparent;border:1.5px solid rgba(255,255,255,.25);border-radius:8px;padding:12px 22px;cursor:pointer;transition:all .15s;" style-hover="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5);">View trace</button>
+        <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--code-mut);background:transparent;border:none;border-radius:8px;padding:12px 14px;cursor:pointer;transition:color .15s;" style-hover="color:var(--coral);">Documentation →</button>
+      </div>
+      <div style="margin-bottom:26px;font-size:16px;color:var(--code-ink);">
+        Read about <a href="#" style="color:var(--syn-fn);text-decoration:none;border-bottom:1.5px solid rgba(130,170,255,.4);padding-bottom:1px;">what a trace contains</a> and why it matters.
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--coral);background:rgba(226,85,61,.16);border-radius:5px;padding:5px 10px;">Slow request</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--syn-key);background:rgba(199,146,234,.16);border-radius:5px;padding:5px 10px;">After deploy</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--code-mut);background:rgba(255,255,255,.07);border-radius:5px;padding:5px 10px;">Staging error</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--syn-str);background:rgba(182,224,127,.14);border-radius:5px;padding:5px 10px;">200 OK</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--syn-num);background:rgba(240,147,106,.16);border-radius:5px;padding:5px 10px;">cache miss</span>
+      </div>
+    </section>
+
+    <!-- Code block -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">05</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Code</h2>
+      </div>
+      <div style="background:var(--code-sunk);border-radius:12px;overflow:hidden;border:1px solid var(--code-line);">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--code-line);">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fff;background:#00ADD8;border-radius:4px;padding:3px 7px;font-weight:700;">GO</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--code-mut);">orders.go</span>
+          </div>
+          <button onClick="{{ copyCode }}" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);background:rgba(255,255,255,.06);border:1px solid var(--code-line);border-radius:6px;padding:5px 11px;cursor:pointer;transition:all .15s;" style-hover="color:var(--code-ink);background:rgba(255,255,255,.12);">Copy</button>
+        </div>
+        <pre style="margin:0;padding:20px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;color:var(--code-ink);"><span style="color:var(--syn-key);">var</span> db = sqldb.<span style="color:var(--syn-fn);">NewDatabase</span>(<span style="color:var(--syn-str);">"orders"</span>, sqldb.DatabaseConfig{
+    Migrations: <span style="color:var(--syn-str);">"./migrations"</span>,
+})
+
+<span style="color:var(--syn-com);">//encore:api public method=POST path=/orders</span>
+<span style="color:var(--syn-key);">func</span> <span style="color:var(--syn-fn);">CreateOrder</span>(ctx context.Context, req *CreateOrderRequest) (*Order, <span style="color:var(--syn-key);">error</span>) {
+    <span style="color:var(--syn-key);">var</span> order Order
+    err := db.<span style="color:var(--syn-fn);">QueryRow</span>(ctx, <span style="color:var(--syn-str);">\`INSERT INTO orders (customer_id, total)</span>
+        <span style="color:var(--syn-str);">VALUES ($1, $2) RETURNING id\`</span>,
+        req.CustomerID, req.Total,
+    ).<span style="color:var(--syn-fn);">Scan</span>(&order.ID)
+    <span style="color:var(--syn-key);">return</span> &order, err
+}</pre>
+      </div>
+    </section>
+
+    <!-- Trace waterfall card -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:28px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">06</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Cards</h2>
+      </div>
+      <div style="background:var(--code-card);border:1px solid var(--code-line);border-radius:12px;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--code-line);">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--syn-str);">POST</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--code-ink);">/checkout</span>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--coral);font-weight:600;">1.2s</span>
+        </div>
+        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:11px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:130px;flex:none;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--code-ink);">auth.verify</span>
+            <div style="flex:1;height:14px;background:rgba(255,255,255,.04);border-radius:3px;position:relative;"><div style="position:absolute;left:0;width:2%;height:100%;background:var(--viz-4);border-radius:3px;"></div></div>
+            <span style="width:48px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">15ms</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:130px;flex:none;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--code-ink);padding-left:14px;">db INSERT</span>
+            <div style="flex:1;height:14px;background:rgba(255,255,255,.04);border-radius:3px;position:relative;"><div style="position:absolute;left:1.5%;width:1.5%;height:100%;background:var(--viz-3);border-radius:3px;"></div></div>
+            <span style="width:48px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">12ms</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:130px;flex:none;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--code-ink);padding-left:14px;">payments.Charge</span>
+            <div style="flex:1;height:14px;background:rgba(255,255,255,.04);border-radius:3px;position:relative;"><div style="position:absolute;left:3%;width:80%;height:100%;background:var(--viz-2);border-radius:3px;"></div></div>
+            <span style="width:48px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">980ms</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:130px;flex:none;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);padding-left:28px;">stripe charges</span>
+            <div style="flex:1;height:14px;background:rgba(255,255,255,.04);border-radius:3px;position:relative;"><div style="position:absolute;left:4%;width:76%;height:100%;background:var(--viz-1);border-radius:3px;"></div></div>
+            <span style="width:48px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">940ms</span>
+          </div>
+        </div>
+        <div style="padding:14px 20px;border-top:1px solid var(--code-line);background:rgba(226,85,61,.07);">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--coral);font-weight:600;">DIAGNOSIS </span>
+          <span style="font-size:13px;color:var(--code-mut);">Stripe accounts for 940ms of the 1.2s total — the bottleneck is an external dependency.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latency distribution -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">07</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Latency distribution</h2>
+      </div>
+      <p style="font-size:14px;color:var(--code-mut);margin:0 0 26px;">Request histogram with percentile markers — the core diagnostic chart.</p>
+      <div style="background:var(--code-sunk);border:1px solid var(--code-line);border-radius:12px;padding:24px 26px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--code-mut);">GET /api/orders · 24h</span>
+          <div style="display:flex;gap:16px;font-family:'JetBrains Mono',monospace;font-size:12px;">
+            <span style="color:var(--code-mut);">p50 <strong style="color:var(--code-ink);">42ms</strong></span>
+            <span style="color:var(--code-mut);">p95 <strong style="color:var(--syn-num);">210ms</strong></span>
+            <span style="color:var(--code-mut);">p99 <strong style="color:var(--coral);">680ms</strong></span>
+          </div>
+        </div>
+        <div style="position:relative;height:120px;">
+          <div style="position:absolute;left:62%;top:0;bottom:18px;width:1.5px;background:var(--syn-num);"></div>
+          <div style="position:absolute;left:82%;top:0;bottom:18px;width:1.5px;background:var(--coral);"></div>
+          <div style="display:flex;align-items:flex-end;gap:3px;height:102px;">
+            <div style="flex:1;height:14%;background:var(--syn-fn);opacity:.4;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:34%;background:var(--syn-fn);opacity:.5;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:62%;background:var(--syn-fn);opacity:.62;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:92%;background:var(--syn-fn);opacity:.78;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:100%;background:var(--syn-fn);opacity:.9;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:78%;background:var(--syn-fn);opacity:.78;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:54%;background:var(--syn-fn);opacity:.65;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:40%;background:var(--syn-fn);opacity:.55;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:30%;background:var(--syn-fn);opacity:.5;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:23%;background:var(--syn-fn);opacity:.45;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:18%;background:var(--syn-num);opacity:.6;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:14%;background:var(--syn-num);opacity:.55;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:11%;background:var(--syn-num);opacity:.55;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:9%;background:var(--coral);opacity:.6;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:13%;background:var(--coral);opacity:.65;border-radius:2px 2px 0 0;"></div>
+            <div style="flex:1;height:7%;background:var(--coral);opacity:.55;border-radius:2px 2px 0 0;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--code-mut);"><span>0ms</span><span>250ms</span><span>500ms</span><span>750ms+</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data table -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">08</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Table</h2>
+      </div>
+      <div style="background:var(--code-sunk);border:1px solid var(--code-line);border-radius:12px;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1fr 2.4fr 1fr 1fr;gap:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--code-mut);padding:13px 20px;border-bottom:1px solid var(--code-line);">
+          <span>Method</span><span>Endpoint</span><span style="text-align:right;">Latency</span><span style="text-align:right;">Status</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2.4fr 1fr 1fr;align-items:center;padding:13px 20px;border-bottom:1px solid var(--code-line);font-family:'JetBrains Mono',monospace;font-size:13px;transition:background .12s;" style-hover="background:rgba(255,255,255,.03);">
+          <span style="color:var(--syn-str);font-weight:700;">GET</span><span style="color:var(--code-ink);">/api/orders</span><span style="text-align:right;color:var(--code-mut);">42ms</span><span style="text-align:right;color:var(--syn-str);">200</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2.4fr 1fr 1fr;align-items:center;padding:13px 20px;border-bottom:1px solid var(--code-line);font-family:'JetBrains Mono',monospace;font-size:13px;transition:background .12s;" style-hover="background:rgba(255,255,255,.03);">
+          <span style="color:var(--coral);font-weight:700;">POST</span><span style="color:var(--code-ink);">/checkout</span><span style="text-align:right;color:var(--coral);">1.2s</span><span style="text-align:right;color:var(--syn-str);">200</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2.4fr 1fr 1fr;align-items:center;padding:13px 20px;border-bottom:1px solid var(--code-line);font-family:'JetBrains Mono',monospace;font-size:13px;transition:background .12s;" style-hover="background:rgba(255,255,255,.03);">
+          <span style="color:var(--syn-str);font-weight:700;">GET</span><span style="color:var(--code-ink);">/api/orders/8821</span><span style="text-align:right;color:var(--code-mut);">38ms</span><span style="text-align:right;color:var(--coral);">500</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2.4fr 1fr 1fr;align-items:center;padding:13px 20px;font-family:'JetBrains Mono',monospace;font-size:13px;transition:background .12s;" style-hover="background:rgba(255,255,255,.03);">
+          <span style="color:var(--syn-num);font-weight:700;">PUT</span><span style="color:var(--code-ink);">/api/users/me</span><span style="text-align:right;color:var(--code-mut);">96ms</span><span style="text-align:right;color:var(--syn-str);">204</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Callouts -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">09</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Callouts</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;gap:14px;background:rgba(130,170,255,.1);border-left:3px solid var(--syn-fn);border-radius:0 8px 8px 0;padding:14px 18px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--syn-fn);flex:none;">NOTE</span>
+          <p style="margin:0;font-size:14px;line-height:1.5;color:var(--code-ink);">Tracing is built in — every API call, DB query, and pub/sub message is captured automatically.</p>
+        </div>
+        <div style="display:flex;gap:14px;background:rgba(240,147,106,.12);border-left:3px solid var(--syn-num);border-radius:0 8px 8px 0;padding:14px 18px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--syn-num);flex:none;">WARN</span>
+          <p style="margin:0;font-size:14px;line-height:1.5;color:var(--code-ink);">High p99 latency detected. The slow path is dominated by an external Stripe call.</p>
+        </div>
+        <div style="display:flex;gap:14px;background:rgba(226,85,61,.13);border-left:3px solid var(--coral);border-radius:0 8px 8px 0;padding:14px 18px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--coral);flex:none;">ERROR</span>
+          <p style="margin:0;font-size:14px;line-height:1.5;color:var(--code-ink);">Unhandled exception in <code style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--syn-str);">orders.GetOrder</code> — nil pointer at line 42.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form controls -->
+    <section style="padding:48px 64px;">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">10</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Forms &amp; controls</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px;max-width:520px;">
+        <div style="display:flex;align-items:center;gap:0;background:var(--code-sunk);border:1px solid var(--code-line);border-radius:9px;padding:0 14px;transition:border-color .15s;" style-focus-within="border-color:var(--coral);">
+          <span style="color:var(--code-mut);font-family:'JetBrains Mono',monospace;font-size:14px;">⌕</span>
+          <input type="text" placeholder="Filter traces by endpoint, status, latency…" style="flex:1;border:none;background:transparent;outline:none;padding:12px 12px;font-family:'Hanken Grotesk',sans-serif;font-size:15px;color:var(--code-ink);">
+        </div>
+        <div style="display:inline-flex;background:var(--code-sunk);border:1px solid var(--code-line);border-radius:9px;padding:4px;align-self:flex-start;">
+          <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;color:#fff;background:var(--coral);border:none;border-radius:6px;padding:8px 16px;cursor:pointer;">All</button>
+          <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;color:var(--code-mut);background:transparent;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;">Errors</button>
+          <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;color:var(--code-mut);background:transparent;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;">Slow</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:24px;">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;color:var(--code-ink);">
+            <span style="width:38px;height:22px;background:var(--coral);border-radius:11px;position:relative;flex:none;"><span style="position:absolute;right:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;"></span></span>
+            Live tail
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;color:var(--code-mut);">
+            <span style="width:38px;height:22px;background:var(--code-sunk);border:1px solid var(--code-line);border-radius:11px;position:relative;flex:none;"><span style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:var(--code-mut);border-radius:50%;"></span></span>
+            Group by service
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terminal -->
+    <section style="padding:48px 64px; border-top:1px solid var(--code-line); border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">11</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Terminal</h2>
+      </div>
+      <p style="font-size:14px;color:var(--code-mut);margin:0 0 24px;">Local dev server — <code style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--syn-str);">encore run</code> mirrors production with one command.</p>
+      <div style="background:var(--code-sunk);border-radius:12px;overflow:hidden;border:1px solid var(--code-line);">
+        <div style="display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--code-line);">
+          <span style="width:11px;height:11px;border-radius:50%;background:#FF5F57;"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:#FEBC2E;"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:#28C840;"></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--code-mut);margin-left:8px;">zsh — encore run</span>
+        </div>
+        <pre style="margin:0;padding:20px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:var(--code-ink);"><span style="color:var(--syn-fn);">❯</span> encore run
+<span style="color:var(--syn-str);">✔</span> Building Encore application graph... <span style="color:var(--code-mut);">Done!</span>
+<span style="color:var(--syn-str);">✔</span> Creating PostgreSQL database cluster... <span style="color:var(--code-mut);">Done!</span>
+<span style="color:var(--syn-str);">✔</span> Starting PubSub daemon... <span style="color:var(--code-mut);">Done!</span>
+<span style="color:var(--syn-str);">✔</span> Running database migrations... <span style="color:var(--code-mut);">Done!</span>
+
+API running at <span style="color:var(--syn-fn);">http://127.0.0.1:4000</span>
+Dev Dashboard at <span style="color:var(--syn-fn);">http://127.0.0.1:9400</span></pre>
+      </div>
+    </section>
+
+    <!-- Social proof -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">12</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Social proof</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--code-mut);margin-bottom:28px;">
+        <span style="color:var(--coral);font-weight:700;">★ 12k+</span> on GitHub
+        <span style="color:var(--code-line);">·</span>
+        <span style="color:var(--code-ink);font-weight:600;">0</span> npm dependencies
+        <span style="color:var(--code-line);">·</span>
+        <span style="color:var(--code-ink);font-weight:600;">200+</span> teams shipping
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--code-line);border:1px solid var(--code-line);border-radius:10px;overflow:hidden;">
+        <div style="background:var(--code-card);padding:20px 8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--code-mut);">Groupon</div>
+        <div style="background:var(--code-card);padding:20px 8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--code-mut);">Bookshop</div>
+        <div style="background:var(--code-card);padding:20px 8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--code-mut);">Echo</div>
+        <div style="background:var(--code-card);padding:20px 8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--code-mut);">Pave Bank</div>
+        <div style="background:var(--code-card);padding:20px 8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--code-mut);">Carla</div>
+        <div style="background:var(--code-card);padding:20px 8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--code-mut);">Quiqup</div>
+      </div>
+    </section>
+
+    <!-- Feature grid -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">13</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Feature grid</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+        <div style="background:var(--code-card);border:1px solid var(--code-line);border-radius:12px;padding:24px 22px;">
+          <div style="width:34px;height:34px;border-radius:8px;background:rgba(226,85,61,.16);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-family:'JetBrains Mono',monospace;color:var(--coral);font-size:16px;">{ }</div>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin:0 0 8px;color:var(--code-ink);">No IaC detour</h3>
+          <p style="font-size:14px;line-height:1.5;color:var(--code-mut);margin:0;">Provision databases, topics, and buckets straight from your code. No Terraform to write.</p>
+        </div>
+        <div style="background:var(--code-card);border:1px solid var(--code-line);border-radius:12px;padding:24px 22px;">
+          <div style="width:34px;height:34px;border-radius:8px;background:rgba(199,146,234,.16);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-family:'JetBrains Mono',monospace;color:var(--syn-key);font-size:16px;">✦</div>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin:0 0 8px;color:var(--code-ink);">AI with full context</h3>
+          <p style="font-size:14px;line-height:1.5;color:var(--code-mut);margin:0;">The MCP server gives agents visibility into services and schemas, so generated code fits.</p>
+        </div>
+        <div style="background:var(--code-card);border:1px solid var(--code-line);border-radius:12px;padding:24px 22px;">
+          <div style="width:34px;height:34px;border-radius:8px;background:rgba(182,224,127,.16);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-family:'JetBrains Mono',monospace;color:var(--syn-str);font-size:16px;">⎇</div>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin:0 0 8px;color:var(--code-ink);">Preview per PR</h3>
+          <p style="font-size:14px;line-height:1.5;color:var(--code-mut);margin:0;">Every pull request gets a full environment with real infrastructure to validate against.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">14</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Testimonial</h2>
+      </div>
+      <blockquote style="margin:0;background:var(--code-card);border:1px solid var(--code-line);border-radius:12px;padding:32px 34px;">
+        <p style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:23px;line-height:1.4;letter-spacing:-.01em;margin:0 0 22px;text-wrap:pretty;color:var(--code-ink);">"Encore is an unfair advantage. At Pave we've moved <span style="color:var(--coral);">2x faster</span> than we did at Monzo."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:var(--coral);"></div>
+          <div>
+            <div style="font-weight:600;font-size:15px;color:var(--code-ink);">Simon Vans-Colina</div>
+            <div style="font-size:13px;color:var(--code-mut);">CTO, Pave Bank</div>
+          </div>
+        </div>
+      </blockquote>
+    </section>
+
+    <!-- Steps -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">15</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Steps</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div style="display:flex;gap:18px;padding:0 0 22px;">
+          <div style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;">1</div>
+          <div style="padding-top:4px;"><div style="font-weight:600;font-size:16px;margin-bottom:3px;color:var(--code-ink);">Define in code</div><div style="font-size:14px;color:var(--code-mut);line-height:1.5;">Declare your services and infrastructure in TypeScript or Go using the SDK.</div></div>
+        </div>
+        <div style="display:flex;gap:18px;padding:0 0 22px;">
+          <div style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;">2</div>
+          <div style="padding-top:4px;"><div style="font-weight:600;font-size:16px;margin-bottom:3px;color:var(--code-ink);">Encore parses it</div><div style="font-size:14px;color:var(--code-mut);line-height:1.5;">A graph of your architecture and infrastructure requirements is generated.</div></div>
+        </div>
+        <div style="display:flex;gap:18px;padding:0 0 22px;">
+          <div style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;">3</div>
+          <div style="padding-top:4px;"><div style="font-weight:600;font-size:16px;margin-bottom:3px;color:var(--code-ink);">Push to git</div><div style="font-size:14px;color:var(--code-mut);line-height:1.5;">Encore provisions and deploys everything to your own AWS or GCP account.</div></div>
+        </div>
+        <div style="display:flex;gap:18px;">
+          <div style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--code-ink);color:var(--code-bg);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;">4</div>
+          <div style="padding-top:4px;"><div style="font-weight:600;font-size:16px;margin-bottom:3px;color:var(--code-ink);">Observe out of the box</div><div style="font-size:14px;color:var(--code-mut);line-height:1.5;">Automatic tracing, architecture diagrams, and a service catalog — no setup.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ accordion -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">16</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">FAQ accordion</h2>
+      </div>
+      <div style="border:1px solid var(--code-line);border-radius:12px;overflow:hidden;background:var(--code-card);">
+        <details open style="border-bottom:1px solid var(--code-line);">
+          <summary style="list-style:none;cursor:pointer;padding:18px 22px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:var(--code-ink);display:flex;justify-content:space-between;align-items:center;">Can I use Encore for existing projects?<span style="color:var(--coral);font-family:'JetBrains Mono',monospace;font-weight:400;">＋</span></summary>
+          <div style="padding:0 22px 20px;font-size:14px;line-height:1.6;color:var(--code-mut);">Yes. You can incrementally adopt Encore by converting individual services to the SDK, one by one — no big-bang rewrite required.</div>
+        </details>
+        <details style="border-bottom:1px solid var(--code-line);">
+          <summary style="list-style:none;cursor:pointer;padding:18px 22px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:var(--code-ink);display:flex;justify-content:space-between;align-items:center;">How does it compare to Terraform?<span style="color:var(--coral);font-family:'JetBrains Mono',monospace;font-weight:400;">＋</span></summary>
+          <div style="padding:0 22px 20px;font-size:14px;line-height:1.6;color:var(--code-mut);">You declare infrastructure in application code instead of separate config files. There are no Terraform configs or Pulumi stacks to maintain.</div>
+        </details>
+        <details>
+          <summary style="list-style:none;cursor:pointer;padding:18px 22px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:var(--code-ink);display:flex;justify-content:space-between;align-items:center;">What about vendor lock-in?<span style="color:var(--coral);font-family:'JetBrains Mono',monospace;font-weight:400;">＋</span></summary>
+          <div style="padding:0 22px 20px;font-size:14px;line-height:1.6;color:var(--code-mut);">You deploy to your own AWS or GCP account, so you own and control your infrastructure even if you stop using Encore Cloud.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Navigation & menus -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">17</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Navigation &amp; menus</h2>
+      </div>
+
+      <!-- Top nav bar -->
+      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--code-card);border:1px solid var(--code-line);border-radius:12px;padding:12px 16px 12px 20px;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:28px;">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div style="width:24px;height:24px;border-radius:6px;background:var(--coral);display:flex;align-items:center;justify-content:center;"><div style="width:9px;height:9px;border-radius:50%;border:2px solid var(--code-bg);"></div></div>
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--code-ink);">Encore</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <span style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:var(--coral);background:rgba(226,85,61,.16);border-radius:7px;padding:7px 11px;cursor:pointer;">Products <span style="font-size:10px;">▾</span></span>
+            <span style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:var(--code-mut);border-radius:7px;padding:7px 11px;cursor:pointer;transition:color .12s,background .12s;" style-hover="color:var(--code-ink);background:rgba(255,255,255,.05);">Use Cases <span style="font-size:10px;">▾</span></span>
+            <span style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:var(--code-mut);border-radius:7px;padding:7px 11px;cursor:pointer;transition:color .12s,background .12s;" style-hover="color:var(--code-ink);background:rgba(255,255,255,.05);">Resources <span style="font-size:10px;">▾</span></span>
+            <span style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:var(--code-mut);border-radius:7px;padding:7px 11px;cursor:pointer;transition:color .12s,background .12s;" style-hover="color:var(--code-ink);background:rgba(255,255,255,.05);">Company <span style="font-size:10px;">▾</span></span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--code-mut);background:transparent;border:none;border-radius:7px;padding:8px 12px;cursor:pointer;transition:color .12s;" style-hover="color:var(--code-ink);">Sign in</button>
+          <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:14px;color:#fff;background:var(--coral);border:none;border-radius:7px;padding:8px 16px;cursor:pointer;transition:background .15s;" style-hover="background:var(--coral-press);">Get started</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start;">
+        <!-- Open dropdown panel -->
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--code-mut);margin-bottom:12px;">Dropdown — open state</div>
+          <div style="background:var(--code-card);border:1px solid var(--code-line);border-radius:12px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.4);">
+            <a href="#" style="display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--code-ink);padding:11px 12px;border-radius:9px;transition:background .12s;" style-hover="background:rgba(255,255,255,.05);">
+              <span style="width:32px;height:32px;flex:none;border-radius:8px;background:rgba(226,85,61,.16);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;color:var(--coral);font-size:14px;">☁</span>
+              <span><span style="display:block;font-weight:600;font-size:14px;">Encore Cloud</span><span style="display:block;font-size:12px;color:var(--code-mut);">Provision &amp; deploy to your AWS or GCP</span></span>
+            </a>
+            <a href="#" style="display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--code-ink);padding:11px 12px;border-radius:9px;transition:background .12s;" style-hover="background:rgba(255,255,255,.05);">
+              <span style="width:32px;height:32px;flex:none;border-radius:8px;background:rgba(49,120,198,.2);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;color:#82AAFF;font-size:11px;font-weight:700;">TS</span>
+              <span><span style="display:block;font-weight:600;font-size:14px;">Encore.ts</span><span style="display:block;font-size:12px;color:var(--code-mut);">TypeScript backend framework</span></span>
+            </a>
+            <a href="#" style="display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--code-ink);padding:11px 12px;border-radius:9px;transition:background .12s;" style-hover="background:rgba(255,255,255,.05);">
+              <span style="width:32px;height:32px;flex:none;border-radius:8px;background:rgba(0,173,216,.2);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;color:#7FD6E8;font-size:11px;font-weight:700;">GO</span>
+              <span><span style="display:block;font-weight:600;font-size:14px;">Encore.go</span><span style="display:block;font-size:12px;color:var(--code-mut);">Go backend framework</span></span>
+            </a>
+            <div style="height:1px;background:var(--code-line);margin:6px 12px;"></div>
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--code-ink);padding:11px 12px;border-radius:9px;transition:background .12s;" style-hover="background:rgba(255,255,255,.05);">
+              <span style="font-weight:600;font-size:14px;">Pricing</span>
+            </a>
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--coral);padding:11px 12px;border-radius:9px;transition:background .12s;" style-hover="background:rgba(226,85,61,.13);">
+              <span style="font-weight:600;font-size:14px;">Book a demo →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Context menu -->
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--code-mut);margin-bottom:12px;">Context menu</div>
+          <div style="background:var(--code-card);border:1px solid var(--code-line);border-radius:11px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.4);max-width:230px;">
+            <button style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--code-ink);background:transparent;border:none;border-radius:7px;padding:9px 11px;cursor:pointer;transition:background .12s;" style-hover="background:rgba(255,255,255,.05);">Open trace <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">↵</span></button>
+            <button style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--code-ink);background:transparent;border:none;border-radius:7px;padding:9px 11px;cursor:pointer;transition:background .12s;" style-hover="background:rgba(255,255,255,.05);">Copy trace ID <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">⌘C</span></button>
+            <button style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--code-ink);background:transparent;border:none;border-radius:7px;padding:9px 11px;cursor:pointer;transition:background .12s;" style-hover="background:rgba(255,255,255,.05);">Open in dashboard</button>
+            <div style="height:1px;background:var(--code-line);margin:5px 8px;"></div>
+            <button style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--code-ink);background:transparent;border:none;border-radius:7px;padding:9px 11px;cursor:pointer;transition:background .12s;" style-hover="background:rgba(255,255,255,.05);">Mark resolved</button>
+            <button style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--coral);background:transparent;border:none;border-radius:7px;padding:9px 11px;cursor:pointer;transition:background .12s;" style-hover="background:rgba(226,85,61,.13);">Delete trace <span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;">⌫</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive simulation -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">18</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Interactive simulation</h2>
+      </div>
+      <p style="font-size:14px;color:var(--code-mut);margin:0 0 24px;">The signature widget of an interactive essay — a request playground with live queue and server states.</p>
+      <figure style="margin:0;background:var(--code-sunk);border:1px solid var(--code-line);border-radius:14px;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--code-line);">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--code-mut);">FIFO queue · size 5</span>
+          <div style="display:inline-flex;background:var(--code-card);border:1px solid var(--code-line);border-radius:7px;padding:3px;">
+            <button style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--code-mut);background:transparent;border:none;border-radius:5px;padding:4px 9px;cursor:pointer;">0.5×</button>
+            <button style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#fff;background:var(--coral);border:none;border-radius:5px;padding:4px 9px;cursor:pointer;">1×</button>
+            <button style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--code-mut);background:transparent;border:none;border-radius:5px;padding:4px 9px;cursor:pointer;">2×</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;padding:30px 22px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <button onClick="{{ sendReq }}" style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:14px;color:#fff;background:var(--coral);border:none;border-radius:9px;padding:11px 18px;cursor:pointer;transition:transform .1s,background .15s;" style-hover="background:var(--coral-press);" style-active="transform:scale(.94);">Send request</button>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">Client</span>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;color:var(--code-mut);font-size:18px;animation:dsArrow 1.4s ease-in-out infinite;">→</span>
+          <div style="flex:1;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);margin-bottom:8px;">Queue</div>
+            <div style="display:flex;gap:7px;">
+              <div style="flex:1;aspect-ratio:1;border:1px solid var(--code-line);border-radius:8px;background:var(--code-bg);display:flex;align-items:center;justify-content:center;"><span style="width:16px;height:16px;border-radius:50%;background:var(--syn-fn);"></span></div>
+              <div style="flex:1;aspect-ratio:1;border:1px solid var(--code-line);border-radius:8px;background:var(--code-bg);display:flex;align-items:center;justify-content:center;"><span style="width:16px;height:16px;border-radius:50%;background:var(--syn-fn);"></span></div>
+              <div style="flex:1;aspect-ratio:1;border:1px solid var(--coral);border-radius:8px;background:rgba(226,85,61,.16);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(226,85,61,.22);"><span style="width:16px;height:16px;border-radius:50%;background:var(--coral);"></span></div>
+              <div style="flex:1;aspect-ratio:1;border:1px dashed var(--code-mut);border-radius:8px;background:var(--code-bg);display:flex;align-items:center;justify-content:center;"><span style="width:16px;height:16px;border-radius:50%;border:1.5px dashed var(--code-mut);"></span></div>
+              <div style="flex:1;aspect-ratio:1;border:1px solid var(--code-line);border-radius:8px;background:var(--code-bg);"></div>
+            </div>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;color:var(--code-mut);font-size:18px;animation:dsArrow 1.4s ease-in-out infinite;">→</span>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div style="width:50px;height:50px;border-radius:50%;background:conic-gradient(var(--coral) 0 38%, rgba(255,255,255,.08) 0);animation:dsSpin 1.5s linear infinite;display:flex;align-items:center;justify-content:center;"><div style="width:36px;height:36px;border-radius:50%;background:var(--code-sunk);display:flex;align-items:center;justify-content:center;"><span style="width:13px;height:13px;border-radius:50%;background:var(--syn-fn);"></span></div></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">Server</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:13px 18px;border-top:1px solid var(--code-line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border-radius:50%;background:var(--syn-fn);"></span>Request</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border-radius:50%;background:var(--coral);"></span>New</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border-radius:50%;border:1.5px dashed var(--code-mut);"></span>Timed out</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border-radius:50%;background:repeating-linear-gradient(45deg,var(--syn-num),var(--syn-num) 2px,var(--code-bg) 2px,var(--code-bg) 4px);"></span>Priority</span>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Goals checklist -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">19</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Goals checklist</h2>
+      </div>
+      <div style="background:var(--code-card);border:1px solid var(--code-line);border-left:3px solid var(--coral);border-radius:0 12px 12px 0;padding:20px 24px;max-width:560px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--code-mut);margin-bottom:16px;">Goals</div>
+        <div style="display:flex;flex-direction:column;gap:13px;">
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:20px;height:20px;flex:none;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</span><span style="font-size:15px;color:var(--code-mut);text-decoration:line-through;">Click the button to send a request</span></div>
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:20px;height:20px;flex:none;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</span><span style="font-size:15px;color:var(--code-mut);text-decoration:line-through;">Have 2 requests in the queue at once</span></div>
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--code-mut);"></span><span style="font-size:15px;color:var(--code-ink);">Send a request while the queue is full</span></div>
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--code-mut);"></span><span style="font-size:15px;color:var(--code-ink);">Observe a request wait long enough to time out</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Percentile comparison bars -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">20</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Comparison bars</h2>
+      </div>
+      <p style="font-size:14px;color:var(--code-mut);margin:0 0 24px;">Wait-time percentiles across queue strategies, split by request priority.</p>
+      <div style="background:var(--code-sunk);border:1px solid var(--code-line);border-radius:12px;padding:24px 26px;">
+        <div style="display:flex;align-items:center;gap:18px;margin-bottom:20px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border-radius:2px;background:var(--syn-fn);"></span>Requests</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border-radius:2px;background:var(--coral);"></span>Priority</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:end;height:160px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="display:flex;align-items:flex-end;gap:5px;height:118px;"><div style="width:20px;height:54%;background:var(--syn-fn);border-radius:3px 3px 0 0;"></div><div style="width:20px;height:40%;background:var(--coral);border-radius:3px 3px 0 0;"></div></div><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">FIFO</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="display:flex;align-items:flex-end;gap:5px;height:118px;"><div style="width:20px;height:34%;background:var(--syn-fn);border-radius:3px 3px 0 0;"></div><div style="width:20px;height:26%;background:var(--coral);border-radius:3px 3px 0 0;"></div></div><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">LIFO</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="display:flex;align-items:flex-end;gap:5px;height:118px;"><div style="width:20px;height:62%;background:var(--syn-fn);border-radius:3px 3px 0 0;"></div><div style="width:20px;height:18%;background:var(--coral);border-radius:3px 3px 0 0;"></div></div><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">Priority</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;"><div style="display:flex;align-items:flex-end;gap:5px;height:118px;"><div style="width:20px;height:66%;background:var(--syn-fn);border-radius:3px 3px 0 0;"></div><div style="width:20px;height:12%;background:var(--coral);border-radius:3px 3px 0 0;"></div></div><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--code-mut);">P+RED</span></div>
+        </div>
+        <div style="display:flex;justify-content:center;margin-top:20px;">
+          <div style="display:inline-flex;background:var(--code-card);border:1px solid var(--code-line);border-radius:8px;padding:3px;">
+            <button style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--code-mut);background:transparent;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;">p50</button>
+            <button style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:#fff;background:var(--coral);border:none;border-radius:6px;padding:6px 14px;cursor:pointer;">p90</button>
+            <button style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--code-mut);background:transparent;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;">p99</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table of contents -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">21</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Table of contents</h2>
+      </div>
+      <div style="max-width:300px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--code-mut);margin-bottom:14px;">Contents</div>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <a href="#" style="text-decoration:none;font-size:14px;color:var(--code-mut);padding:7px 12px;border-radius:7px;transition:color .12s,background .12s;" style-hover="color:var(--code-ink);background:rgba(255,255,255,.05);">Why do we need queues?</a>
+          <a href="#" style="text-decoration:none;font-size:14px;font-weight:600;color:var(--coral);padding:7px 12px;border-radius:7px;border-left:2px solid var(--coral);background:rgba(226,85,61,.13);">FIFO</a>
+          <a href="#" style="text-decoration:none;font-size:14px;color:var(--code-mut);padding:7px 12px;border-radius:7px;transition:color .12s,background .12s;" style-hover="color:var(--code-ink);background:rgba(255,255,255,.05);">LIFO</a>
+          <a href="#" style="text-decoration:none;font-size:14px;color:var(--code-mut);padding:7px 12px;border-radius:7px;transition:color .12s,background .12s;" style-hover="color:var(--code-ink);background:rgba(255,255,255,.05);">Priority queues</a>
+          <a href="#" style="text-decoration:none;font-size:14px;color:var(--code-mut);padding:7px 12px;border-radius:7px;transition:color .12s,background .12s;" style-hover="color:var(--code-ink);background:rgba(255,255,255,.05);">Active queue management</a>
+          <a href="#" style="text-decoration:none;font-size:14px;color:var(--code-mut);padding:7px 12px;border-radius:7px;transition:color .12s,background .12s;" style-hover="color:var(--code-ink);background:rgba(255,255,255,.05);">Comparing queues</a>
+          <a href="#" style="text-decoration:none;font-size:14px;color:var(--code-mut);padding:7px 12px;border-radius:7px;transition:color .12s,background .12s;" style-hover="color:var(--code-ink);background:rgba(255,255,255,.05);">Conclusion</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Author bio + newsletter -->
+    <section style="padding:48px 64px; border-bottom:1px solid var(--code-line);">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);">22</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0;">Author &amp; newsletter</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+        <div style="background:var(--code-card);border:1px solid var(--code-line);border-radius:12px;padding:24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div style="width:46px;height:46px;border-radius:50%;background:var(--syn-fn);flex:none;"></div>
+            <div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:var(--code-ink);">Sam Rose</div><div style="font-size:13px;color:var(--code-mut);">Backend &amp; SRE</div></div>
+          </div>
+          <p style="font-size:14px;line-height:1.6;color:var(--code-mut);font-style:italic;margin:0 0 14px;">Sam has been programming professionally for over 10 years, with a focus on the backend and SRE domains.</p>
+          <div style="display:flex;gap:10px;">
+            <a href="#" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--syn-fn);text-decoration:none;border-bottom:1.5px solid rgba(130,170,255,.35);">Twitter</a>
+            <a href="#" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--syn-fn);text-decoration:none;border-bottom:1.5px solid rgba(130,170,255,.35);">Patreon</a>
+          </div>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(226,85,61,.16),rgba(91,87,224,.12));border:1px solid var(--code-line);border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;color:var(--code-ink);margin-bottom:6px;">Like this article?</div>
+          <p style="font-size:13px;color:var(--code-mut);margin:0 0 16px;">Get future ones straight to your mailbox.</p>
+          <div style="display:flex;gap:8px;">
+            <input type="email" placeholder="you@company.com" style="flex:1;border:1px solid var(--code-line);background:var(--code-sunk);border-radius:8px;padding:10px 13px;font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--code-ink);outline:none;">
+            <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:14px;color:#fff;background:var(--coral);border:none;border-radius:8px;padding:10px 18px;cursor:pointer;white-space:nowrap;transition:background .15s;" style-hover="background:var(--coral-press);">Get updates</button>
+          </div>
+          <p style="font-size:11px;color:var(--code-mut);margin:12px 0 0;">You can unsubscribe at any time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA band -->
+    <section style="padding:56px 64px;background:linear-gradient(135deg,rgba(226,85,61,.16),rgba(91,87,224,.12));border-top:1px solid var(--code-line);">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);margin-bottom:12px;">23 · Call to action</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;line-height:1.1;letter-spacing:-.02em;color:var(--code-ink);margin:0 0 10px;max-width:18ch;">A platform for your cloud on AWS &amp; GCP.</h2>
+      <p style="font-size:16px;color:var(--code-mut);margin:0 0 26px;">Scale your engineering without the ops overhead.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:#fff;background:var(--coral);border:none;border-radius:8px;padding:13px 24px;cursor:pointer;transition:background .15s;" style-hover="background:var(--coral-press);">Get started</button>
+        <button style="font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--code-ink);background:transparent;border:1.5px solid rgba(255,255,255,.25);border-radius:8px;padding:13px 24px;cursor:pointer;transition:all .15s;" style-hover="border-color:rgba(255,255,255,.55);">Book a demo</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      sendReq: (e) => {
+        const fig = e.currentTarget.closest('figure');
+        const empty = fig && fig.querySelector('.ds-queue-empty');
+        e.currentTarget.animate(
+          [{ transform: 'scale(.92)' }, { transform: 'scale(1)' }],
+          { duration: 180, easing: 'ease-out' }
+        );
+      },
+      copyCode: (e) => {
+        const card = e.currentTarget.closest('div').parentElement;
+        const pre = card.querySelector('pre');
+        if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText);
+        const btn = e.currentTarget;
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = prev; }, 1200);
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
